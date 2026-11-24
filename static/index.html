@@ -79,6 +79,7 @@
     }
 
     async function punch(kind) {
+        
       try {
         await api("/punch-" + kind + "/" + employeeSelect.value, "POST");
         show("Punched " + kind + " successfully", true);
