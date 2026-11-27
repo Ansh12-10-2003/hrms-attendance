@@ -1,3 +1,4 @@
+![CI](https://github.com/ansh8291724755/hrms-attendance/actions/workflows/ci.yml/badge.svg)
 # HRMS Attendance
 
 A punch in/out attendance system built with FastAPI and SQLite.
