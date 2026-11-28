@@ -12,11 +12,23 @@ spec:
       labels:
         app: hrms-app
     spec:
+      initContainers:
+        - name: wait-for-db
+          image: postgres:17
+          command: ["sh", "-c", "until pg_isready -h hrms-db -p 5432; do echo waiting for db; sleep 2; done"]
       containers:
         - name: hrms-app
           image: ansh8291724755/hrms-attendance:latest
           ports:
             - containerPort: 8000
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: hrms-secret
+                  key: POSTGRES_PASSWORD
+            - name: DATABASE_URL
+              value: postgresql+psycopg2://hrms:$(POSTGRES_PASSWORD)@hrms-db:5432/hrms
           readinessProbe:
             httpGet:
               path: /health
@@ -29,14 +41,3 @@ spec:
               port: 8000
             initialDelaySeconds: 10
             periodSeconds: 10
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: hrms-app
-spec:
-  selector:
-    app: hrms-app
-  ports:
-    - port: 80
-      targetPort: 8000
