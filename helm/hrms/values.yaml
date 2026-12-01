@@ -1,0 +1,11 @@
+app:
+  image:
+    repository: ansh8291724755/hrms-attendance
+    tag: latest
+  replicas: 1
+
+db:
+  image: postgres:17
+  storage: 1Gi
+
+secretName: hrms-secret
