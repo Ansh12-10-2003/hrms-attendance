@@ -72,3 +72,9 @@ def test_full_attendance_cycle():
 
     history = client.get(f"/attendance/{employee_id}").json()
     assert len(history) == 1
+
+def test_metrics_endpoint_exposes_request_counts():
+    client.get("/health")
+    response = client.get("/metrics")
+    assert response.status_code == 200
+    assert "http_requests_total" in response.text

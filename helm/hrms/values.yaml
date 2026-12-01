@@ -9,3 +9,6 @@ db:
   storage: 1Gi
 
 secretName: hrms-secret
+metrics:
+  serviceMonitor:
+    enabled: false

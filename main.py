@@ -3,6 +3,7 @@ from fastapi.responses import FileResponse
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
+from prometheus_fastapi_instrumentator import Instrumentator
 
 
 import models
@@ -14,8 +15,7 @@ from models import utc_now
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
-
-
+Instrumentator().instrument(app).expose(app)
 def get_db():
     db = SessionLocal()
     try:
